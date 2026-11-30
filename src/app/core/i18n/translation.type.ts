@@ -124,12 +124,18 @@ export type TranslationDict = {
       title: string;
       submitBtn: string;
     };
+    delete: {
+      title: string;
+      message: (categoryTitle: string) => string;
+      confirmBtn: string;
+    };
   };
   validation: {
     messages: {
       [VALIDATION_ERRORS.REQUIRED]: string;
       [VALIDATION_ERRORS.PATTERN]: string;
       [VALIDATION_ERRORS.PASSWORD_MISMATCH]: string;
+      [VALIDATION_ERRORS.DUPLICATE]: string;
     };
     templates: {
       minLength: (min: number) => string;

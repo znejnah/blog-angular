@@ -20,5 +20,5 @@ export class CategoryCardComponent {
   readonly btnTypes = BUTTON_VARIANTS;
 
   readonly edit = output<MouseEvent>();
-  readonly delete = output<void>();
+  readonly delete = output<MouseEvent>();
 }

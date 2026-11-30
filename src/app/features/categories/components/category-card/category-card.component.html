@@ -15,6 +15,7 @@
       [variant]="btnTypes.DANGER"
       [icon]="iconNames.DELETE"
       [ariaLabel]="texts().common.actions.delete"
+      (clicked)="delete.emit($event)"
     ></app-icon-button>
   </div>
 </div>

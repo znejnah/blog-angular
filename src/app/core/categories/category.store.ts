@@ -58,4 +58,17 @@ export class CategoryStore {
       },
     });
   }
+
+  deleteCategory(categoryId: string, onSuccess: () => void) {
+    this.api.deleteCategory(categoryId).subscribe({
+      next: () => {
+        this.categoriesList.reload();
+        onSuccess();
+      },
+      error: (err) => {
+        this.toastService.error(this.i18nService.texts().common.errors.default);
+        console.error(err);
+      },
+    });
+  }
 }

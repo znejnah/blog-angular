@@ -1,0 +1,19 @@
+<app-modal [title]="title()" (close)="cancel.emit()">
+  <p class="text-sm text-gray-600 whitespace-pre-line">
+    {{ message() }}
+  </p>
+
+  <div class="mt-6 flex items-center justify-end gap-x-4">
+    <app-button
+      [variant]="buttonVariants.SECONDARY"
+      [disabled]="isLoading()"
+      (click)="cancel.emit()"
+    >
+      {{ cancelLabel() }}
+    </app-button>
+
+    <app-button [variant]="variant()" [isLoading]="isLoading()" (click)="confirm.emit()">
+      {{ confirmLabel() }}
+    </app-button>
+  </div>
+</app-modal>

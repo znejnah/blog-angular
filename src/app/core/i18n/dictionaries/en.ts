@@ -126,12 +126,19 @@ export const en: TranslationDict = {
       title: 'Edit category',
       submitBtn: 'Update category',
     },
+    delete: {
+      title: 'Delete category',
+      message: (categoryTitle: string) =>
+        `Are you sure you want to delete "${categoryTitle}"?\nThis action cannot be undone.`,
+      confirmBtn: 'Delete category',
+    },
   },
   validation: {
     messages: {
       [VALIDATION_ERRORS.REQUIRED]: 'This field is required.',
       [VALIDATION_ERRORS.PATTERN]: 'Invalid format.',
       [VALIDATION_ERRORS.PASSWORD_MISMATCH]: "Passwords don't match",
+      [VALIDATION_ERRORS.DUPLICATE]: 'Already exist.',
     },
     templates: {
       minLength: (min) => `Minimum ${min} characters required.`,

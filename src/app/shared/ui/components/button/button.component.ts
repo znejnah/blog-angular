@@ -15,11 +15,13 @@ export class ButtonComponent {
   readonly disabled = input<boolean>(false);
   readonly isLoading = input<boolean>(false);
   readonly loadingText = input<string>();
+  readonly fullWidth = input<boolean>(false);
 
   protected readonly iconNames = ICON_NAMES;
   protected readonly isDisabled = computed(() => this.disabled() || this.isLoading());
 
-  protected readonly buttonClasses = computed(
-    () => `${BUTTON_BASE_CLASS} ${BUTTON_VARIANT_CLASSES[this.variant()]}`,
-  );
+  protected readonly buttonClasses = computed(() => {
+    const widthClass = this.fullWidth() ? 'w-full' : 'w-auto';
+    return `${BUTTON_BASE_CLASS} ${widthClass} ${BUTTON_VARIANT_CLASSES[this.variant()]}`;
+  });
 }

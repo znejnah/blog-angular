@@ -28,6 +28,7 @@
         [category]="category"
         [texts]="i18nService.texts()"
         (edit)="openEditModal(category)"
+        (delete)="openDeleteModal(category)"
       ></app-category-card>
     } @empty {
       <div class="col-span-full py-12 text-center">
@@ -50,5 +51,16 @@
       [category]="selectedCategory()"
       (close)="closeModal()"
     />
+  }
+
+  @if (categoryToDelete(); as category) {
+    <app-confirm-modal
+      [title]="i18nService.texts().categories.delete.title"
+      [message]="i18nService.texts().categories.delete.message(category.title)"
+      [confirmLabel]="i18nService.texts().categories.delete.confirmBtn"
+      [cancelLabel]="i18nService.texts().common.actions.cancel"
+      (cancel)="closeDeleteModal()"
+      (confirm)="confirmDelete()"
+    ></app-confirm-modal>
   }
 </div>

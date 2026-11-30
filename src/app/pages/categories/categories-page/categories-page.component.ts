@@ -6,6 +6,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { LayoutStateService } from '../../../core/layout/layout-state.service';
 import { CategoryCardComponent } from '../../../features/categories/components/category-card/category-card.component';
 import { CategoryFormModalComponent } from '../../../features/categories/components/category-form-modal/category-form-modal.component';
+import { ConfirmModalComponent } from '../../../shared/ui/components/confirm-modal/confirm-modal.component';
 import { IconButtonComponent } from '../../../shared/ui/components/icon-button/icon-button.component';
 import { IconComponent } from '../../../shared/ui/components/icon/icon.component';
 import { ICON_NAMES } from '../../../shared/ui/components/icon/icons.constant';
@@ -14,7 +15,7 @@ import { ICON_NAMES } from '../../../shared/ui/components/icon/icons.constant';
   imports: [
     IconComponent,
     IconButtonComponent,
-    // CreateComponent,
+    ConfirmModalComponent,
     CategoryCardComponent,
     CategoryFormModalComponent,
   ],
@@ -32,6 +33,8 @@ export class CategoriesPageComponent {
 
   protected readonly isModalOpen = signal(false);
   protected readonly selectedCategory = signal<Category | null>(null);
+  // protected readonly selectedCategoryTitle = signal<string>('');
+  protected readonly categoryToDelete = signal<Category | null>(null);
   protected readonly searchData = signal({ search: '' });
 
   protected readonly searchForm = form(this.searchData);
@@ -61,7 +64,6 @@ export class CategoriesPageComponent {
   }
 
   openEditModal(category: Category) {
-    console.log(category);
     this.selectedCategory.set(category);
     this.isModalOpen.set(true);
   }
@@ -69,5 +71,22 @@ export class CategoriesPageComponent {
   closeModal() {
     this.isModalOpen.set(false);
     this.selectedCategory.set(null);
+  }
+
+  openDeleteModal(category: Category) {
+    this.categoryToDelete.set(category);
+  }
+
+  closeDeleteModal() {
+    this.categoryToDelete.set(null);
+  }
+
+  confirmDelete() {
+    const category = this.categoryToDelete();
+    if (!category) return;
+
+    this.categoryStore.deleteCategory(category.id, () => {
+      this.categoryToDelete.set(null);
+    });
   }
 }

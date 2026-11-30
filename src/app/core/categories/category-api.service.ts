@@ -41,4 +41,8 @@ export class CategoryApiService {
   updateCategory(categoryId: string, updateCategoryDto: UdpateCategoryDtoRequestDto) {
     return this.http.patch(this.baseUrl + CATEGORY_ENDPOINTS.BY_ID(categoryId), updateCategoryDto);
   }
+
+  deleteCategory(categoryId: string) {
+    return this.http.delete(this.baseUrl + CATEGORY_ENDPOINTS.BY_ID(categoryId));
+  }
 }

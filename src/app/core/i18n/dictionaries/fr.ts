@@ -123,8 +123,14 @@ export const fr: TranslationDict = {
       submitBtn: 'Ajouter catégorie',
     },
     update: {
-      title: 'Édition catégorie',
+      title: 'Édition de la catégorie',
       submitBtn: 'Modifier catégorie',
+    },
+    delete: {
+      title: 'Suppression de la catégorie',
+      message: (categoryTitle) =>
+        `Êtes vous sûr de vouloir supprimer "${categoryTitle}"?\nCette action est irrémédiable.`,
+      confirmBtn: 'Supprimer catégorie',
     },
   },
   validation: {
@@ -132,6 +138,7 @@ export const fr: TranslationDict = {
       [VALIDATION_ERRORS.REQUIRED]: 'Ce champ est obligatoire.',
       [VALIDATION_ERRORS.PATTERN]: "Le format saisi n'est pas valide.",
       [VALIDATION_ERRORS.PASSWORD_MISMATCH]: 'Les mots de passe ne correspondent pas.',
+      [VALIDATION_ERRORS.DUPLICATE]: 'Existe déjà.',
     },
     templates: {
       minLength: (min) => `Au moins ${min} caractères requis.`,
