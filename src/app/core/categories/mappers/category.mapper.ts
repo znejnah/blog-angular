@@ -5,5 +5,6 @@ export function mapCategoryDtoToModel(dto: CategoryDto): Category {
   return {
     id: dto.id,
     title: dto.title,
+    description: dto.description,
   };
 }

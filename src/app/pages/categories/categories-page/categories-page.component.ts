@@ -1,16 +1,23 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { form } from '@angular/forms/signals';
 import { CategoryStore } from '../../../core/categories/category.store';
+import { Category } from '../../../core/categories/models/category.model';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { LayoutStateService } from '../../../core/layout/layout-state.service';
 import { CategoryCardComponent } from '../../../features/categories/components/category-card/category-card.component';
-import { CreateComponent } from '../../../features/categories/create/create.component';
+import { CategoryFormModalComponent } from '../../../features/categories/components/category-form-modal/category-form-modal.component';
 import { IconButtonComponent } from '../../../shared/ui/components/icon-button/icon-button.component';
 import { IconComponent } from '../../../shared/ui/components/icon/icon.component';
 import { ICON_NAMES } from '../../../shared/ui/components/icon/icons.constant';
 
 @Component({
-  imports: [IconComponent, IconButtonComponent, CreateComponent, CategoryCardComponent],
+  imports: [
+    IconComponent,
+    IconButtonComponent,
+    // CreateComponent,
+    CategoryCardComponent,
+    CategoryFormModalComponent,
+  ],
   selector: 'app-categories-page',
   templateUrl: './categories-page.component.html',
 })
@@ -21,9 +28,12 @@ export class CategoriesPageComponent {
 
   readonly iconNames = ICON_NAMES;
 
-  readonly isCreating = signal(false);
+  readonly isSaving = signal(false);
 
+  protected readonly isModalOpen = signal(false);
+  protected readonly selectedCategory = signal<Category | null>(null);
   protected readonly searchData = signal({ search: '' });
+
   protected readonly searchForm = form(this.searchData);
 
   protected readonly filteredCategories = computed(() => {
@@ -43,5 +53,21 @@ export class CategoriesPageComponent {
         this.i18nService.texts().categories.subtitle,
       );
     });
+  }
+
+  openCreateModal() {
+    this.selectedCategory.set(null);
+    this.isModalOpen.set(true);
+  }
+
+  openEditModal(category: Category) {
+    console.log(category);
+    this.selectedCategory.set(category);
+    this.isModalOpen.set(true);
+  }
+
+  closeModal() {
+    this.isModalOpen.set(false);
+    this.selectedCategory.set(null);
   }
 }

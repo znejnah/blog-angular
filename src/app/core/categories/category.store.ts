@@ -4,38 +4,57 @@ import { I18nService } from '../i18n/i18n.service';
 import { ToastService } from '../toast/toast.service';
 import { CategoryApiService } from './category-api.service';
 import { CreateCategoryRequestDto } from './dto/requests/create-category.dto';
+import { UdpateCategoryDtoRequestDto } from './dto/requests/update-category.dto';
 import { Category } from './models/category.model';
 
 @Service()
 export class CategoryStore {
   private readonly api = inject(CategoryApiService);
-
   private readonly toastService = inject(ToastService);
-
-  readonly i18nService = inject(I18nService);
+  private readonly i18nService = inject(I18nService);
 
   readonly categoriesList = rxResource<Category[], void>({
     stream: () => this.api.getAll(),
   });
 
-  readonly isCreating = signal(false);
+  readonly isSaving = signal(false);
 
-  createCategory(dto: CreateCategoryRequestDto, onSuccess: () => void) {
-    this.isCreating.set(true);
+  createCategory(createCategoryDto: CreateCategoryRequestDto, onSuccess: () => void) {
+    this.isSaving.set(true);
 
-    this.api.createCategory(dto).subscribe({
+    this.api.createCategory(createCategoryDto).subscribe({
       next: () => {
         this.categoriesList.reload();
 
-        this.isCreating.set(false);
+        this.isSaving.set(false);
         onSuccess();
       },
       error: (err) => {
-        this.isCreating.set(false);
-
+        this.isSaving.set(false);
         this.toastService.error(this.i18nService.texts().common.errors.default);
+        console.error(err);
+      },
+    });
+  }
 
-        console.error('Échec de la création de catégorie:', err);
+  updateCategory(
+    categoryId: string,
+    updateCategoryDto: UdpateCategoryDtoRequestDto,
+    onSuccess: () => void,
+  ) {
+    this.isSaving.set(true);
+
+    this.api.updateCategory(categoryId, updateCategoryDto).subscribe({
+      next: () => {
+        this.categoriesList.reload();
+
+        this.isSaving.set(false);
+        onSuccess();
+      },
+      error: (err) => {
+        this.isSaving.set(false);
+        this.toastService.error(this.i18nService.texts().common.errors.default);
+        console.error(err);
       },
     });
   }

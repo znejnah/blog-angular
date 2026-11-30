@@ -110,15 +110,21 @@ export const fr: TranslationDict = {
         `Nous n'avons trouvé aucune catégorie correspondant à "${searchTerm}".`,
       clearSearchBtn: 'Clear search',
     },
-    create: {
-      title: 'Nouvelle catégorie',
-      submitBtn: 'Ajouter catégorie',
+    form: {
       fields: {
         titleLabel: 'Nouvelle catégorie',
         titlePlaceholder: 'Ex: Technologies...',
         descriptionLabel: 'Description',
-        descriptionPlaceholder: 'Courte description (optionnelle)',
+        descriptionPlaceholder: 'Courte description',
       },
+    },
+    create: {
+      title: 'Nouvelle catégorie',
+      submitBtn: 'Ajouter catégorie',
+    },
+    update: {
+      title: 'Édition catégorie',
+      submitBtn: 'Modifier catégorie',
     },
   },
   validation: {

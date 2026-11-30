@@ -9,11 +9,31 @@ const AUTHORS = {
 };
 
 const CATEGORIES = {
-  frontend: { id: 'c1', title: 'Développement Front-end' },
-  backend: { id: 'c2', title: 'Développement Back-end' },
-  design: { id: 'c3', title: 'UI/UX Design' },
-  architecture: { id: 'c4', title: 'Architecture Logicielle' },
-  devops: { id: 'c5', title: 'DevOps & Cloud' },
+  frontend: {
+    id: 'c1',
+    title: 'Développement Front-end',
+    description: 'Frameworks, interfaces réactives, CSS et bonnes pratiques côté client.',
+  },
+  backend: {
+    id: 'c2',
+    title: 'Développement Back-end',
+    description: 'APIs, bases de données, sécurité et logique serveur.',
+  },
+  design: {
+    id: 'c3',
+    title: 'UI/UX Design',
+    description: 'Expérience utilisateur, design systems, accessibilité et prototypage.',
+  },
+  architecture: {
+    id: 'c4',
+    title: 'Architecture Logicielle',
+    description: 'Patterns de conception, scalabilité, clean architecture et maintenabilité.',
+  },
+  devops: {
+    id: 'c5',
+    title: 'DevOps & Cloud',
+    description: 'CI/CD, conteneurisation, infrastructure cloud et observabilité.',
+  },
 };
 
 export const MOCK_ARTICLES: Article[] = [

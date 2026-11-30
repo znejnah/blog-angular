@@ -110,15 +110,21 @@ export const en: TranslationDict = {
         `We couldn't find any category matching "${searchTerm}".`,
       clearSearchBtn: 'Clear search',
     },
-    create: {
-      title: 'New category',
-      submitBtn: 'Add category',
+    form: {
       fields: {
         titleLabel: 'Category title',
         titlePlaceholder: 'Ex: Technologies...',
         descriptionLabel: 'Description',
-        descriptionPlaceholder: 'Short description (optional)',
+        descriptionPlaceholder: 'Short description',
       },
+    },
+    create: {
+      title: 'New category',
+      submitBtn: 'Add category',
+    },
+    update: {
+      title: 'Edit category',
+      submitBtn: 'Update category',
     },
   },
   validation: {

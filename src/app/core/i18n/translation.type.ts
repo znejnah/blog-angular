@@ -108,15 +108,21 @@ export type TranslationDict = {
       description: (searchTerm: string) => string;
       clearSearchBtn: string;
     };
-    create: {
-      title: string;
-      submitBtn: string;
+    form: {
       fields: {
         titleLabel: string;
         titlePlaceholder: string;
         descriptionLabel: string;
         descriptionPlaceholder: string;
       };
+    };
+    create: {
+      title: string;
+      submitBtn: string;
+    };
+    update: {
+      title: string;
+      submitBtn: string;
     };
   };
   validation: {
