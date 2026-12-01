@@ -1,0 +1,41 @@
+<app-modal [title]="modalTitle()" (close)="close.emit()">
+  <form (submit)="$event.preventDefault(); onSubmit()" class="space-y-4">
+    <div class="mt-1">
+      <app-form-input
+        [label]="i18nService.texts().categories.form.fields.titleLabel"
+        [texts]="i18nService.texts()"
+        [field]="categoryForm.title()"
+        [placeholder]="i18nService.texts().categories.form.fields.titlePlaceholder"
+      />
+    </div>
+
+    <div class="mt-1">
+      <app-form-input
+        [label]="i18nService.texts().categories.form.fields.descriptionLabel"
+        [texts]="i18nService.texts()"
+        [field]="categoryForm.description()"
+        [placeholder]="i18nService.texts().categories.form.fields.descriptionPlaceholder"
+      />
+    </div>
+
+    <div class="mt-8 flex items-center justify-end gap-x-4">
+      <app-button
+        [variant]="buttonVariants.SECONDARY"
+        [disabled]="categoryStore.isSaving()"
+        (click)="close.emit()"
+      >
+        {{ i18nService.texts().common.actions.cancel }}
+      </app-button>
+
+      <app-button
+        [type]="buttonTypes.SUBMIT"
+        [variant]="buttonVariants.PRIMARY"
+        [disabled]="categoryForm().invalid()"
+        [isLoading]="categoryStore.isSaving()"
+        [loadingText]="i18nService.texts().common.states.loading"
+      >
+        {{ submitLabel() }}
+      </app-button>
+    </div>
+  </form>
+</app-modal>

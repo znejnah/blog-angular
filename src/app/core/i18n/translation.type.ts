@@ -12,6 +12,8 @@ export type TranslationDict = {
       seeMore: string;
       retry: string;
       cancel: string;
+      edit: string;
+      delete: string;
     };
     states: {
       loading: string;
@@ -22,6 +24,7 @@ export type TranslationDict = {
       network: string;
       timeout: string;
     };
+    void: string;
   };
   users: {
     fields: {
@@ -96,11 +99,43 @@ export type TranslationDict = {
       };
     };
   };
+  categories: {
+    title: string;
+    subtitle: string;
+    searchInput: string;
+    emptyState: {
+      title: string;
+      description: (searchTerm: string) => string;
+      clearSearchBtn: string;
+    };
+    form: {
+      fields: {
+        titleLabel: string;
+        titlePlaceholder: string;
+        descriptionLabel: string;
+        descriptionPlaceholder: string;
+      };
+    };
+    create: {
+      title: string;
+      submitBtn: string;
+    };
+    update: {
+      title: string;
+      submitBtn: string;
+    };
+    delete: {
+      title: string;
+      message: (categoryTitle: string) => string;
+      confirmBtn: string;
+    };
+  };
   validation: {
     messages: {
       [VALIDATION_ERRORS.REQUIRED]: string;
       [VALIDATION_ERRORS.PATTERN]: string;
       [VALIDATION_ERRORS.PASSWORD_MISMATCH]: string;
+      [VALIDATION_ERRORS.DUPLICATE]: string;
     };
     templates: {
       minLength: (min: number) => string;
@@ -109,5 +144,6 @@ export type TranslationDict = {
   navigation: {
     [APP_ROUTES.ARTICLES.ROOT]: string;
     [APP_ROUTES.ARTICLES.CREATE]: string;
+    [APP_ROUTES.CATEGORIES.ROOT]: string;
   };
 };

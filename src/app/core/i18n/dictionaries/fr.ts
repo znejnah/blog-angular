@@ -13,6 +13,8 @@ export const fr: TranslationDict = {
       seeMore: 'Voir plus',
       retry: 'Réessayer',
       cancel: 'Annuler',
+      edit: 'Éditer',
+      delete: 'Supprimer',
     },
     states: {
       loading: 'Chargement...',
@@ -23,6 +25,7 @@ export const fr: TranslationDict = {
       network: 'Connexion au serveur perdue. Vérifiez votre internet.',
       timeout: 'Le serveur met trop de temps à répondre.',
     },
+    void: '',
   },
   users: {
     fields: {
@@ -97,11 +100,45 @@ export const fr: TranslationDict = {
       },
     },
   },
+  categories: {
+    title: 'Catégories',
+    subtitle: 'Gérez la liste des catégories pour classer vos articles.',
+    searchInput: 'Rechercher une catégorie...',
+    emptyState: {
+      title: 'Aucun résultat',
+      description: (searchTerm: string) =>
+        `Nous n'avons trouvé aucune catégorie correspondant à "${searchTerm}".`,
+      clearSearchBtn: 'Clear search',
+    },
+    form: {
+      fields: {
+        titleLabel: 'Nouvelle catégorie',
+        titlePlaceholder: 'Ex: Technologies...',
+        descriptionLabel: 'Description',
+        descriptionPlaceholder: 'Courte description',
+      },
+    },
+    create: {
+      title: 'Nouvelle catégorie',
+      submitBtn: 'Ajouter catégorie',
+    },
+    update: {
+      title: 'Édition de la catégorie',
+      submitBtn: 'Modifier catégorie',
+    },
+    delete: {
+      title: 'Suppression de la catégorie',
+      message: (categoryTitle) =>
+        `Êtes vous sûr de vouloir supprimer "${categoryTitle}"?\nCette action est irrémédiable.`,
+      confirmBtn: 'Supprimer catégorie',
+    },
+  },
   validation: {
     messages: {
       [VALIDATION_ERRORS.REQUIRED]: 'Ce champ est obligatoire.',
       [VALIDATION_ERRORS.PATTERN]: "Le format saisi n'est pas valide.",
       [VALIDATION_ERRORS.PASSWORD_MISMATCH]: 'Les mots de passe ne correspondent pas.',
+      [VALIDATION_ERRORS.DUPLICATE]: 'Existe déjà.',
     },
     templates: {
       minLength: (min) => `Au moins ${min} caractères requis.`,
@@ -110,5 +147,6 @@ export const fr: TranslationDict = {
   navigation: {
     [APP_ROUTES.ARTICLES.ROOT]: "Flux d'articles",
     [APP_ROUTES.ARTICLES.CREATE]: 'Nouvel article',
+    [APP_ROUTES.CATEGORIES.ROOT]: 'Catégories',
   },
 };
